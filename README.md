@@ -58,12 +58,10 @@ flowchart LR
 | **R2** | `Gi0/1` | Branch LAN Gateway | `192.168.30.1` | `255.255.255.0` (`/24`) | N/A |
 | **SW1** | `SVI Vlan40` | Management (Access: `Fa0/1` V10, `Fa0/2` V20; Trunks: `Gi0/1`, `Gi0/2`) | `192.168.40.2` | `255.255.255.0` (`/24`) | `192.168.40.1` |
 | **SW2** | `SVI Vlan40` | Management (Access: `Fa0/1` V20, `Fa0/2` V10; Trunk: `Gi0/1`) | `192.168.40.3` | `255.255.255.0` (`/24`) | `192.168.40.1` |
-| **SW3** | `SVI Vlan1`\* | Branch Switch Management | `192.168.30.2` | `255.255.255.0` (`/24`) | `192.168.30.1` |
+| **SW3** | `SVI Vlan30`\* | Branch Switch Management | `192.168.30.2` | `255.255.255.0` (`/24`) | `192.168.30.1` |
 | **PC1 / PC4** | `Fa0` | VLAN 10 — Sales | DHCP (`192.168.10.11+`) | `255.255.255.0` (`/24`) | `192.168.10.1` |
 | **PC2 / PC3** | `Fa0` | VLAN 20 — Support | DHCP (`192.168.20.11+`) | `255.255.255.0` (`/24`) | `192.168.20.1` |
 | **PC5** | `Fa0` | Branch Office PC | `192.168.30.10` | `255.255.255.0` (`/24`) | `192.168.30.1` |
-
-*\*Update to `SVI Vlan30` if configured on VLAN 30 in the saved `.pkt` file.*
 
 > **Note on ISP Simulation:** No return routes toward internal RFC 1918 subnets (`192.168.0.0/16`) are configured on `ISP`. Successful pings from HQ and Branch PCs to `8.8.8.8` confirm that NAT Overload (PAT) is translating traffic correctly.
 
