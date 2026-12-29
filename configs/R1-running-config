@@ -1,9 +1,11 @@
-Current configuration : 2140 bytes
+Building configuration...
+
+Current configuration : 2607 bytes
 !
 version 15.1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-no service password-encryption
+service password-encryption
 !
 hostname R1
 !
@@ -67,6 +69,8 @@ interface GigabitEthernet0/0.10
  encapsulation dot1Q 10
  ip address 192.168.10.1 255.255.255.0
  ip nat inside
+ ip access-group BLOCK_TRAFFIC in
+ ip access-group BLOCK_TRAFFIC out
 !
 interface GigabitEthernet0/0.20
  encapsulation dot1Q 20
@@ -98,6 +102,7 @@ router ospf 1
  log-adjacency-changes
  passive-interface GigabitEthernet0/0.10
  passive-interface GigabitEthernet0/0.20
+ passive-interface GigabitEthernet0/0.40
  network 192.168.10.0 0.0.0.255 area 0
  network 192.168.20.0 0.0.0.255 area 0
  network 192.168.40.0 0.0.0.255 area 0
@@ -115,16 +120,28 @@ ip access-list standard NAT_POOL
  permit 192.168.10.0 0.0.0.255
  permit 192.168.20.0 0.0.0.255
  permit 192.168.30.0 0.0.0.255
+ip access-list standard ADMIN_PC
+ permit host 192.168.40.10
+ deny any
+ip access-list extended BLOCK_TRAFFIC
+ deny ip 192.168.10.0 0.0.0.255 192.168.40.0 0.0.0.255
+ deny icmp 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip any any
 !
+banner motd ^CWARNING: AUTHORIZED ACCESS ONLY^C
 !
 !
 !
 !
 line con 0
+ exec-timeout 5 0
+ login local
 !
 line aux 0
 !
 line vty 0 4
+ access-class ADMIN_PC in
+ exec-timeout 5 0
  login local
  transport input ssh
 !
